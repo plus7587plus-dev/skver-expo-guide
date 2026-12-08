@@ -85,7 +85,7 @@ section{margin-top:58px;scroll-margin-top:88px}
 .sec-head h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:650}
 .sec-head p{color:var(--muted);max-width:58ch;margin:0}
 @media(max-width:720px){.sec-head{display:block}.sec-head p{margin-top:8px}}
-.category-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.category-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .category-picker button{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;min-height:178px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .category-picker button:hover{border-color:var(--lime-dark)}
 .category-picker button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
@@ -99,8 +99,16 @@ section{margin-top:58px;scroll-margin-top:88px}
 .category-picker button[aria-pressed="true"] span{color:#dfe3d5}
 .category-picker em{margin-top:auto;padding-top:16px;font-style:normal;font-weight:800;color:var(--lime-dark)}
 .category-picker button[aria-pressed="true"] em{color:var(--lime)}
-@media(max-width:760px){.category-picker{grid-template-columns:1fr}}
-@media(max-width:520px){.category-picker{grid-template-columns:1fr}.category-picker button{min-height:0}}
+.category-picker button.wine-card{background:#221016;color:#fff;border-color:#221016}
+.category-picker button.wine-card:hover{border-color:#8a3448}
+.category-picker button.wine-card .cat-icon{background:#3d1a26;color:#f3b8c6}
+.category-picker button.wine-card .num{color:#f3b8c6}
+.category-picker button.wine-card span{color:#e3ccd2}
+.category-picker button.wine-card em{color:#ffb3b3;text-transform:uppercase;letter-spacing:.02em}
+.category-picker button.wine-card[aria-pressed="true"]{background:#12060b;border-color:#d71920;box-shadow:inset 0 0 0 1.5px #d71920}
+.category-picker button.wine-card[aria-pressed="true"] .cat-icon{background:#d71920;color:#fff}
+@media(max-width:900px){.category-picker{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.category-picker{grid-template-columns:1fr}.category-picker button{min-height:0}}
 [hidden]{display:none!important}
 .category-grid{display:block;margin-top:14px;scroll-margin-top:88px}
 .chart{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -165,24 +173,26 @@ ul.tight li{margin:6px 0}
 .tl .when{font-family:"Oswald";font-weight:700;text-transform:uppercase;color:var(--lime-dark)}
 .tl p{margin:0;color:var(--muted)}
 @media(max-width:600px){.tl{grid-template-columns:1fr;gap:3px}}
-.wine-gate{margin-top:58px;border-top:1px solid var(--line);padding-top:26px}
-.wine-gate-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.wine-gate p{color:var(--muted);margin:0;max-width:68ch}
-.wine-toggle{font:inherit;font-weight:800;min-height:48px;padding:12px 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
-.wine-toggle:hover{background:var(--surface2)}
-.wine-content{margin-top:18px;background:var(--surface);border:1.5px solid var(--red);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
-.wine-content[hidden]{display:none}
-.wine-content h2{font-size:2.2rem}
-.wine-content .lead{color:var(--muted);max-width:82ch}
+.cat-wine{background:#1d0c12;border-color:#3d1a26;color:#f7eeee}
+.cat-wine .cat-head{background:#12060b;border-bottom:3px solid #d71920}
+.cat-wine .cat-head .price{color:#ffb3b3}
+.cat-wine .cat-head .price small{color:#e3ccd2}
+.cat-wine .cat-body p{color:#e8d5da}
+.cat-wine .cat-body b,.cat-wine .cat-body li b{color:#fff}
+.wine-warning{background:#3d0f18;border:1.5px solid #ff8580;border-radius:14px;padding:16px 18px;color:#fff!important;font-size:1.05rem}
+.wine-warning strong{display:block;font-family:"Oswald";font-size:1.45rem;font-weight:700;text-transform:uppercase;letter-spacing:.01em;color:#ffb3b3;margin-bottom:4px}
 .wine-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 @media(max-width:900px){.wine-routes{grid-template-columns:1fr}}
-.wine-route{border:1px solid var(--line);border-top:5px solid var(--red);border-radius:14px;padding:19px;display:flex;flex-direction:column}
-.wine-route .route-label{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
-.wine-route h3{font-size:1.35rem;margin:7px 0}
-.wine-route .big{font-family:"Oswald";font-size:1.9rem;font-weight:700}
-.wine-route .big small{font-family:"Public Sans";font-size:.8rem;color:var(--muted)}
-.wine-route ul{margin:10px 0;padding-left:19px;color:var(--muted);flex:1}
-.wine-route li{margin:6px 0}.wine-route li b{color:var(--ink)}
+.wine-route{border:1px solid #5a2a38;border-top:5px solid #d71920;border-radius:14px;padding:19px;display:flex;flex-direction:column;background:rgba(255,255,255,.04)}
+.wine-route .route-label{font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ff9d9d}
+.wine-route h3{font-size:1.35rem;margin:7px 0;color:#fff}
+.wine-route .big{font-family:"Oswald";font-size:1.9rem;font-weight:700;color:#fff}
+.wine-route .big small{font-family:"Public Sans";font-size:.8rem;color:#d9bcc4}
+.wine-route ul{margin:10px 0;padding-left:19px;color:#e8d5da;flex:1}
+.wine-route li{margin:6px 0}
+.cat-wine .btn.dark{background:#fff;color:#1d0c12;border-color:#fff}
+.cat-wine .callout.amber{background:#fff0c9;border-color:#f0c66d;color:#171817}
+.cat-wine .callout.amber p{color:#171817}
 footer{border-top:1px solid var(--line);margin-top:58px;padding-top:24px;color:var(--muted);font-size:.92rem}
 footer h3{color:var(--ink);font-size:1.05rem;margin-bottom:10px}
 footer ul{padding-left:18px;margin:0 0 14px}
@@ -227,7 +237,7 @@ footer a{display:inline-block;padding:3px 0}
         <span class="overview-num" aria-hidden="true">1</span>
         <div>
           <h3>Check if you need a permit — and apply early</h3>
-          <p>It depends on how the visitor receives it — sealed, loose, or frozen. <a href="#categories">Find your category below</a>. If you need the county permit, apply at least 5 days before the show; 3–4 weeks is safer. Maker licences take much longer — about 60 days, and home registration up to 16 weeks.</p>
+          <p>It depends on how the visitor receives it — sealed, loose, frozen, or wine. <a href="#categories">Find your category below</a>. If you need the county permit, apply at least 5 days before the show; 3–4 weeks is safer. Maker licences take much longer — about 60 days, and home registration up to 16 weeks.</p>
         </div>
       </li>
       <li>
@@ -268,7 +278,7 @@ footer a{display:inline-block;padding:3px 0}
   <section id="categories">
     <div class="sec-head">
       <h2>How do visitors get it?</h2>
-      <p>Don't think about the food — think about how the visitor receives it. Tap the picture that matches your booth, and only that category's information will show below.</p>
+      <p>Don't think about the food — think about how the visitor receives it. Tap the picture that matches your booth, and only that category's information will show below. Wine is category 04 and is separate from food — not everybody gets approved.</p>
     </div>
 
     <div class="category-picker" role="group" aria-label="Choose how visitors receive your food or drink">
@@ -289,6 +299,12 @@ footer a{display:inline-block;padding:3px 0}
         <span class="num">03</span><strong>Frozen</strong>
         <span>Ice cream or frozen dessert — scooped, soft-serve, or sealed cups.</span>
         <em>Permit + possible fee</em>
+      </button>
+      <button type="button" class="wine-card" data-category="wine" aria-controls="category-chart detail-wine" aria-pressed="false">
+        <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z"/><path d="M7.6 7h8.8"/><path d="M12 14v7"/><path d="M8.5 21h7"/></svg></span>
+        <span class="num">04</span><strong>Wine</strong>
+        <span>Wine at your booth — separate from food approval. Ask Skver Expo first.</span>
+        <em>Not everybody gets approved</em>
       </button>
     </div>
 
@@ -343,6 +359,57 @@ footer a{display:inline-block;padding:3px 0}
             <div class="chart-row"><dt>At your booth</dt><dd>Keep frozen products in a freezer until served. Keep supplier labels and receipts as proof of source.</dd></div>
           </dl>
           <p style="margin-top:12px">*The $25 fee is in state rules; the county packet does not itemise it.</p>
+        </div>
+      </article>
+
+      <article class="cat cat-wine" id="detail-wine" data-category-panel="wine" hidden>
+        <div class="cat-head"><h3>04 · Wine — restricted</h3><div class="price">Approval first<small>not everybody gets approved</small></div></div>
+        <div class="cat-body">
+          <p class="wine-warning"><strong>Not everybody gets approved.</strong> Wine is restricted at Skver Expo. Do not plan on serving wine — and do not buy wine or apply for a state permit — until Skver Expo has approved wine for your booth in writing.</p>
+          <p>A food permit does <b>not</b> cover wine. After Skver Expo's written approval, you still need the correct New York State Liquor Authority permit, applied for at least 15 days before the show — 30 days is safer. Send Skver Expo a copy before the show. Free wine needs a permit too, and nobody under 21 may be served.</p>
+
+          <div class="wine-routes">
+            <article class="wine-route">
+              <span class="route-label">Route A</span>
+              <h3>One-Day Alcohol Event Permit</h3>
+              <div class="big">$36 <small>per pouring station, per day</small></div>
+              <ul>
+                <li>Available to an approved vendor; no caterer required.</li>
+                <li>Each pouring station needs its own permit, displayed at the booth.</li>
+                <li>Wine must come from a licensed winery or wholesaler, not a liquor store. Keep invoices.</li>
+                <li>Only 4 of these permits are allowed per location per year.</li>
+              </ul>
+              <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
+            </article>
+
+            <article class="wine-route">
+              <span class="route-label">Route B</span>
+              <h3>Caterer's Permit</h3>
+              <div class="big">$48 <small>per pouring station, per day</small></div>
+              <ul>
+                <li>Only an active licensed restaurant, bar, or caterer can hold this permit.</li>
+                <li>The licensee must also serve real food; chips and pretzels do not count.</li>
+                <li>The licensee cannot cater for itself.</li>
+                <li>Apply at least 15 days before the show.</li>
+              </ul>
+              <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
+            </article>
+
+            <article class="wine-route">
+              <span class="route-label">Route C · Wineries only</span>
+              <h3>Winery Marketing Permit</h3>
+              <div class="big">$25 <small>one event · $395 for 3 years</small></div>
+              <ul>
+                <li>Only a licensed winery or farm winery pouring its own wine.</li>
+                <li>Samples are limited to 2 oz and cannot be charged for.</li>
+                <li>Bottle prices must be posted and leftover wine removed by the winery.</li>
+                <li>If attendees pay admission, this permit alone may not be enough; another route may also be required.</li>
+              </ul>
+              <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
+            </article>
+          </div>
+
+          <div class="callout amber"><p><b>On show day:</b> display the permit, keep purchase invoices at the booth, check ID, and do not serve anyone under 21 or anyone who appears under 21.</p></div>
         </div>
       </article>
     </div>
@@ -421,61 +488,6 @@ footer a{display:inline-block;padding:3px 0}
   </section>
 
 
-  <div class="wine-gate">
-    <div class="wine-gate-row">
-      <p><b>Wine is separate from food approval.</b> It is restricted and requires additional approval and a state permit. Open this only if wine is already part of your plan.</p>
-      <button class="wine-toggle" id="wine-toggle" type="button" aria-expanded="false" aria-controls="wine-content">I want to serve wine</button>
-    </div>
-
-    <div class="wine-content" id="wine-content" hidden>
-      <h2>Wine: separate and restricted</h2>
-      <p class="lead">A food permit does <b>not</b> cover wine. Do not buy wine or apply for a state permit until Skver Expo has approved wine for your booth in writing. After that approval, you still need the correct New York State Liquor Authority permit, applied for at least 15 days before the show — 30 days is safer. Send Skver Expo a copy before the show. Free wine needs a permit too, and nobody under 21 may be served.</p>
-
-      <div class="wine-routes">
-        <article class="wine-route">
-          <span class="route-label">Route A</span>
-          <h3>One-Day Alcohol Event Permit</h3>
-          <div class="big">$36 <small>per pouring station, per day</small></div>
-          <ul>
-            <li>Available to an approved vendor; no caterer required.</li>
-            <li>Each pouring station needs its own permit, displayed at the booth.</li>
-            <li>Wine must come from a licensed winery or wholesaler, not a liquor store. Keep invoices.</li>
-            <li>Only 4 of these permits are allowed per location per year.</li>
-          </ul>
-          <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
-        </article>
-
-        <article class="wine-route">
-          <span class="route-label">Route B</span>
-          <h3>Caterer's Permit</h3>
-          <div class="big">$48 <small>per pouring station, per day</small></div>
-          <ul>
-            <li>Only an active licensed restaurant, bar, or caterer can hold this permit.</li>
-            <li>The licensee must also serve real food; chips and pretzels do not count.</li>
-            <li>The licensee cannot cater for itself.</li>
-            <li>Apply at least 15 days before the show.</li>
-          </ul>
-          <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
-        </article>
-
-        <article class="wine-route">
-          <span class="route-label">Route C · Wineries only</span>
-          <h3>Winery Marketing Permit</h3>
-          <div class="big">$25 <small>one event · $395 for 3 years</small></div>
-          <ul>
-            <li>Only a licensed winery or farm winery pouring its own wine.</li>
-            <li>Samples are limited to 2 oz and cannot be charged for.</li>
-            <li>Bottle prices must be posted and leftover wine removed by the winery.</li>
-            <li>If attendees pay admission, this permit alone may not be enough; another route may also be required.</li>
-          </ul>
-          <a class="btn dark" href="https://sla.ny.gov/node/66" target="_blank" rel="noopener">State Liquor Authority permits ↗</a>
-        </article>
-      </div>
-
-      <div class="callout amber"><p><b>On show day:</b> display the permit, keep purchase invoices at the booth, check ID, and do not serve anyone under 21 or anyone who appears under 21.</p></div>
-    </div>
-  </div>
-
   <footer>
     <h3>Sources</h3>
     <ul>
@@ -498,9 +510,10 @@ function selectCategory(name, scrollToChart) {
   categoryPanels.forEach(function(panel) {
     panel.hidden = panel.dataset.categoryPanel !== name;
   });
-  // Sealed & unopened needs no county permit, so the $60 permit
-  // application and deadline do not appear for it.
-  permitOnly.forEach(function(el) { el.hidden = name === "sealed"; });
+  // Sealed & unopened needs no county permit, and wine is approved
+  // separately, so the $60 permit application and deadline do not
+  // appear for either of them.
+  permitOnly.forEach(function(el) { el.hidden = name === "sealed" || name === "wine"; });
   if (scrollToChart) {
     var chart = document.getElementById("category-chart");
     var rect = chart.getBoundingClientRect();
@@ -514,14 +527,6 @@ categoryButtons.forEach(function(button) {
   button.addEventListener("click", function() { selectCategory(button.dataset.category, true); });
 });
 
-var wineToggle = document.getElementById("wine-toggle");
-var wineContent = document.getElementById("wine-content");
-wineToggle.addEventListener("click", function() {
-  var willOpen = wineContent.hidden;
-  wineContent.hidden = !willOpen;
-  wineToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
-  wineToggle.textContent = willOpen ? "Hide wine information" : "I want to serve wine";
-});
 </script>
 </body>
 </html>
