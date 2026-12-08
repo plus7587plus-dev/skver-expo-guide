@@ -13,13 +13,13 @@
 :root{
   --bg:#f6f6f0; --surface:#ffffff; --surface2:#eceee4; --ink:#171817; --muted:#53584f;
   --line:#d8dbcd; --black:#111110; --charcoal:#23231f; --lime:#c4db61; --lime-dark:#5d731d;
-  --lime-soft:#eef4d7; --red:#d71920; --red-soft:#fde8e7; --amber:#7a5200; --amber-soft:#fff0c9;
+  --lime-soft:#eef4d7; --important-bg:#e7efc6; --red:#d71920; --red-soft:#fde8e7; --amber:#7a5200; --amber-soft:#fff0c9;
   --shadow:0 2px 5px rgba(20,25,15,.06),0 14px 34px rgba(20,25,15,.08);
 }
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#10100f; --surface:#1b1b19; --surface2:#262622; --ink:#f4f5ef; --muted:#b8bcb0;
-    --line:#383a33; --lime-dark:#c4db61; --lime-soft:#2b331c; --red:#ff8580; --red-soft:#3b1d1c;
+    --line:#383a33; --lime-dark:#c4db61; --lime-soft:#2b331c; --important-bg:#141a0c; --red:#ff8580; --red-soft:#3b1d1c;
     --amber:#f0c66d; --amber-soft:#382d15; --shadow:none;
   }
 }
@@ -57,18 +57,12 @@ h1 .lime{color:var(--lime)}
   .hero-logo{width:230px;justify-self:start;order:-1;margin-left:-12px}
   h1{font-size:clamp(2.45rem,11.5vw,3.8rem)}
 }
-.entry-rules{background:var(--lime);color:#171817}
-.entry-rules .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:0}
-.entry-rule{padding:24px 28px 24px 0}
-.entry-rule + .entry-rule{border-left:1px solid rgba(23,24,23,.28);padding-left:28px}
+.entry-rules{background:#d71920;color:#fff}
+.entry-rule{padding:24px 0}
 .entry-rule h2{font-size:1.55rem;margin-bottom:6px}
-.entry-rule p{margin:0;font-weight:600}
-.entry-rule.warning{background:var(--red);color:#fff;margin-right:calc(50% - 50vw);padding-right:28px}
+.entry-rule p{margin:0;font-weight:600;max-width:88ch}
 @media(max-width:760px){
-  .entry-rules .wrap{grid-template-columns:1fr}
   .entry-rule{padding:22px 0}
-  .entry-rule + .entry-rule{border-left:0;border-top:1px solid rgba(23,24,23,.28);padding-left:0}
-  .entry-rule.warning{margin:0 -20px;padding-left:20px;padding-right:20px}
 }
 .overview{margin:42px 0 46px}
 .overview-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -77,6 +71,7 @@ h1 .lime{color:var(--lime)}
 .overview-steps h3{font-size:1.08rem;margin-bottom:6px}
 .overview-steps p{margin:0;color:var(--muted);font-size:.95rem}
 .overview-steps b{color:var(--ink)}
+.overview-steps li.overview-important{background:var(--important-bg);border-color:var(--lime-dark);border-top-color:var(--lime-dark)}
 @media(max-width:1020px){.overview-steps{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){
   .overview{margin:34px 0 38px}
@@ -251,7 +246,7 @@ footer a{display:inline-block;padding:3px 0}
           <p>This <b>always</b> applies, even when no permit is needed, such as sealed packaged food. There is no “FDA approval” for food — the maker must be licensed. Keep the maker's licence, labels, and receipts as proof. Food from an unlicensed home kitchen cannot be given out.</p>
         </div>
       </li>
-      <li>
+      <li class="overview-important">
         <span class="overview-num" aria-hidden="true">3</span>
         <div>
           <h3>Send it to Skver Expo</h3>
@@ -272,10 +267,6 @@ footer a{display:inline-block;padding:3px 0}
 <div class="entry-rules">
   <div class="wrap">
     <div class="entry-rule">
-      <h2>Serving food? Please send us your permit</h2>
-      <p>Once you get your permit, please send us a copy before the show — this is not a check at the door. Sending it in advance lets us make sure everything is properly approved by the health authorities, so there are no surprises on show day. Sealed-only vendors: please send the maker's licence or proof of source instead.</p>
-    </div>
-    <div class="entry-rule warning">
       <h2>Inspectors enforce the rules</h2>
       <p>The fine and removal are not from Skver Expo — they come from the county and state health inspectors who check the show. A vendor serving without the required permit, or not following the permit and serving rules, can be shut down and removed by the inspectors and fined up to $2,000 per day.</p>
     </div>
