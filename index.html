@@ -85,7 +85,7 @@ section{margin-top:58px;scroll-margin-top:88px}
 .sec-head h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:650}
 .sec-head p{color:var(--muted);max-width:58ch;margin:0}
 @media(max-width:720px){.sec-head{display:block}.sec-head p{margin-top:8px}}
-.category-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.category-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .category-picker button{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;min-height:178px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
 .category-picker button:hover{border-color:var(--lime-dark)}
 .category-picker button[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
@@ -99,7 +99,7 @@ section{margin-top:58px;scroll-margin-top:88px}
 .category-picker button[aria-pressed="true"] span{color:#dfe3d5}
 .category-picker em{margin-top:auto;padding-top:16px;font-style:normal;font-weight:800;color:var(--lime-dark)}
 .category-picker button[aria-pressed="true"] em{color:var(--lime)}
-@media(max-width:900px){.category-picker{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.category-picker{grid-template-columns:1fr}}
 @media(max-width:520px){.category-picker{grid-template-columns:1fr}.category-picker button{min-height:0}}
 [hidden]{display:none!important}
 .category-grid{display:block;margin-top:14px;scroll-margin-top:88px}
@@ -227,7 +227,7 @@ footer a{display:inline-block;padding:3px 0}
         <span class="overview-num" aria-hidden="true">1</span>
         <div>
           <h3>Check if you need a permit — and apply early</h3>
-          <p>It depends on how the visitor receives it — sealed, loose, self-serve, or frozen. <a href="#categories">Find your category below</a>. If you need the county permit, apply at least 5 days before the show; 3–4 weeks is safer. Maker licences take much longer — about 60 days, and home registration up to 16 weeks.</p>
+          <p>It depends on how the visitor receives it — sealed, loose, or frozen. <a href="#categories">Find your category below</a>. If you need the county permit, apply at least 5 days before the show; 3–4 weeks is safer. Maker licences take much longer — about 60 days, and home registration up to 16 weeks.</p>
         </div>
       </li>
       <li>
@@ -281,18 +281,12 @@ footer a{display:inline-block;padding:3px 0}
       <button type="button" data-category="loose" aria-controls="category-chart detail-loose" aria-pressed="true">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M5 19a7 7 0 0 1 14 0"/><path d="M12 12V9"/><circle cx="12" cy="7.5" r="1.3"/></svg></span>
         <span class="num">02</span><strong>Loose — you serve it</strong>
-        <span>You pour, slice, scoop, or hand out samples — hot, cold, or room temperature.</span>
+        <span>You pour, slice, scoop, or hand out samples — hot, cold, or room temperature. No self-serve: you hand it to each visitor.</span>
         <em>$60 permit</em>
-      </button>
-      <button type="button" data-category="selfserve" aria-controls="category-chart detail-selfserve" aria-pressed="false">
-        <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16l-1.8 8H5.8L4 11Z"/><path d="M7 11c0-2.8 2.2-4.5 5-4.5S17 8.2 17 11"/><path d="M9.5 15.5h.01M12 15.5h.01M14.5 15.5h.01"/></svg></span>
-        <span class="num">03</span><strong>Self-serve</strong>
-        <span>Visitors help themselves from a tray, bowl, or dispenser.</span>
-        <em>$60 permit + change how you serve</em>
       </button>
       <button type="button" data-category="frozen" aria-controls="category-chart detail-frozen" aria-pressed="false">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10h10l-5 10-5-10Z"/><path d="M7.5 10a4.5 4.5 0 1 1 9 0"/><path d="M9.2 13.5l2.8 2.8M14.8 13.5 12 16.3"/></svg></span>
-        <span class="num">04</span><strong>Frozen</strong>
+        <span class="num">03</span><strong>Frozen</strong>
         <span>Ice cream or frozen dessert — scooped, soft-serve, or sealed cups.</span>
         <em>Permit + possible fee</em>
       </button>
@@ -323,6 +317,7 @@ footer a{display:inline-block;padding:3px 0}
           <p>You open, pour, mix, slice, scoop, or hand out food or drink loose — samples, poured drinks, salad, sliced cake, and hot or cold food.</p>
           <dl class="chart">
             <div class="chart-row"><dt>Permit</dt><dd>Rockland County Temporary Food Service Permit — one per exhibitor; another booth's permit does not cover you.</dd></div>
+            <div class="chart-row"><dt>No self-serve</dt><dd><b>There is no self-serve for loose food.</b> Visitors may not help themselves from an open tray, bowl, or dispenser. The only way is that <b>you give it to each visitor yourself</b> — food kept covered and protected, served with gloves or utensils, never bare hands — under the permit above. If each item stays sealed in its package, that is category 01, Sealed &amp; unopened, not loose food.</dd></div>
             <div class="chart-row"><dt>Already licensed?</dt><dd>Already have a county catering or food permit? Call Rockland County Health at <a href="tel:+18453642603">845-364-2603</a> and ask if you still need this $60 permit. Don't assume your permit covers the expo.</dd></div>
             <div class="chart-row"><dt>Cost</dt><dd><b>$60 per exhibitor.</b> 501(c)(3) nonprofits may pay $0 with an IRS determination letter from the past 5 years.</dd></div>
             <div class="chart-row"><dt>Deadline</dt><dd>Apply at least 5 days before the show; 3–4 weeks ahead is safer.</dd></div>
@@ -334,26 +329,8 @@ footer a{display:inline-block;padding:3px 0}
         </div>
       </article>
 
-      <article class="cat" id="detail-selfserve" data-category-panel="selfserve" hidden>
-        <div class="cat-head"><h3>03 · Self-serve</h3><div class="price">Permit needed<small>county permit</small></div></div>
-        <div class="cat-body">
-          <p>Visitors would help themselves from a tray, bowl, or dispenser. That setup must be changed before the show — visitors may not help themselves to open food.</p>
-          <dl class="chart">
-            <div class="chart-row"><dt>Permit</dt><dd>Rockland County Temporary Food Service Permit.</dd></div>
-            <div class="chart-row"><dt>Already licensed?</dt><dd>Already have a county catering or food permit? Call Rockland County Health at <a href="tel:+18453642603">845-364-2603</a> and ask if you still need this $60 permit. Don't assume your permit covers the expo.</dd></div>
-            <div class="chart-row"><dt>Cost</dt><dd><b>$60 per exhibitor.</b></dd></div>
-            <div class="chart-row"><dt>Deadline</dt><dd>Apply at least 5 days before the show; 3–4 weeks ahead is safer.</dd></div>
-            <div class="chart-row"><dt>Foods covered</dt><dd>Your permit covers <b>only the foods you list on your approved application</b>. If you change or add a food, check with the county first — the new food may not be covered.</dd></div>
-            <div class="chart-row"><dt>Send to Skver Expo</dt><dd>A copy of your approved permit, before the show, so we can check it is properly approved.</dd></div>
-            <div class="chart-row"><dt>How to serve instead</dt><dd>Keep the food covered and protected, and <b>you hand each sample to the visitor</b> — with gloves or utensils, never bare hands. Visitors do not grab from a display.</dd></div>
-            <div class="chart-row"><dt>Temperatures</dt><dd>Hot food at 140°F or above; cold food at 45°F or below.</dd></div>
-            <div class="chart-row"><dt>Note</dt><dd>Sealed items visitors pick up unopened belong in category 01 instead.</dd></div>
-          </dl>
-        </div>
-      </article>
-
       <article class="cat" id="detail-frozen" data-category-panel="frozen" hidden>
-        <div class="cat-head"><h3>04 · Frozen</h3><div class="price">Permit needed<small>scooped / soft-serve</small></div></div>
+        <div class="cat-head"><h3>03 · Frozen</h3><div class="price">Permit needed<small>scooped / soft-serve</small></div></div>
         <div class="cat-body">
           <p>Ice cream or frozen dessert at your booth — scooped, soft-serve, or sealed cups.</p>
           <dl class="chart">
