@@ -101,27 +101,24 @@ section{margin-top:58px;scroll-margin-top:88px}
 .category-picker button[aria-pressed="true"] em{color:var(--lime)}
 @media(max-width:900px){.category-picker{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.category-picker{grid-template-columns:1fr}.category-picker button{min-height:0}}
-.answer{margin-top:14px;background:var(--lime-soft);border:1.5px solid var(--lime-dark);border-radius:16px;padding:22px}
-.answer-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.badge{display:inline-block;border-radius:999px;padding:5px 11px;font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--black);color:var(--lime)}
-.answer h3{font-size:1.65rem}
-.answer p{color:var(--muted);margin:10px 0 0;max-width:82ch}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
-.fact b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-@media(max-width:700px){.facts{grid-template-columns:1fr}}
-.category-grid{display:block}
-.cat[hidden]{display:none}
-.answer{scroll-margin-top:88px}
-@media(min-width:860px){
-  .cat-body>p{max-width:88ch}
-  .cat-body ul.tight{columns:2;column-gap:44px}
-  .cat-body ul.tight li{break-inside:avoid}
+[hidden]{display:none!important}
+.category-grid{display:block;margin-top:14px;scroll-margin-top:88px}
+.chart{margin:16px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chart-row{display:grid;grid-template-columns:200px 1fr}
+.chart-row+.chart-row{border-top:1px solid var(--line)}
+.chart-row:nth-child(even){background:var(--surface2)}
+.chart dt{font-weight:800;text-transform:uppercase;font-size:.78rem;letter-spacing:.06em;color:var(--lime-dark);padding:14px 16px}
+.chart dd{margin:0;padding:14px 16px 14px 0;color:var(--muted)}
+.chart dd b{color:var(--ink)}
+@media(max-width:600px){
+  .chart-row{grid-template-columns:1fr}
+  .chart dt{padding:12px 14px 0}
+  .chart dd{padding:3px 14px 13px}
 }
 .cat{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .cat-head{background:var(--black);color:#fff;padding:20px 22px;display:flex;justify-content:space-between;gap:18px;align-items:start}
 .cat-head h3{font-size:1.75rem}
-.cat-head .price{font-family:"Oswald";font-size:1.45rem;font-weight:700;color:var(--lime);white-space:nowrap;text-align:right}
+.cat-head .price{font-family:"Oswald";font-size:1.25rem;font-weight:700;color:var(--lime);text-transform:uppercase;text-align:right;flex-shrink:0}
 .cat-head .price small{display:block;font-family:"Public Sans";font-size:.72rem;color:#d8dbd0;text-transform:uppercase;letter-spacing:.06em}
 .cat-body{padding:20px 22px}
 .cat-body p{margin:0 0 12px;color:var(--muted)}
@@ -168,11 +165,6 @@ ul.tight li{margin:6px 0}
 .tl .when{font-family:"Oswald";font-weight:700;text-transform:uppercase;color:var(--lime-dark)}
 .tl p{margin:0;color:var(--muted)}
 @media(max-width:600px){.tl{grid-template-columns:1fr;gap:3px}}
-.checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.checklist li{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 17px 15px 48px;position:relative;color:var(--muted)}
-.checklist li b{color:var(--ink)}
-.checklist li::before{content:"";position:absolute;left:17px;top:18px;width:16px;height:16px;border:2px solid var(--lime-dark);border-radius:4px}
-@media(max-width:760px){.checklist{grid-template-columns:1fr}}
 .wine-gate{margin-top:58px;border-top:1px solid var(--line);padding-top:26px}
 .wine-gate-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .wine-gate p{color:var(--muted);margin:0;max-width:68ch}
@@ -207,9 +199,8 @@ footer a{display:inline-block;padding:3px 0}
     </a>
     <div class="navlinks">
       <a href="#categories">Categories</a>
-      <a href="#apply">Apply</a>
+      <a href="#apply" data-permit-only>Apply</a>
       <a href="#serving">Serving rules</a>
-      <a href="#checklist">Checklist</a>
     </div>
   </div>
 </nav>
@@ -281,25 +272,25 @@ footer a{display:inline-block;padding:3px 0}
     </div>
 
     <div class="category-picker" role="group" aria-label="Choose how visitors receive your food or drink">
-      <button type="button" data-category="sealed" aria-controls="category-answer detail-sealed" aria-pressed="false">
+      <button type="button" data-category="sealed" aria-controls="category-chart detail-sealed" aria-pressed="false">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z"/><path d="M4 7l8 4 8-4"/><path d="M12 11v10"/></svg></span>
         <span class="num">01</span><strong>Sealed &amp; unopened</strong>
         <span>Visitors get a closed can, bottle, or package. You never open it.</span>
         <em>Usually no permit</em>
       </button>
-      <button type="button" data-category="loose" aria-controls="category-answer detail-loose" aria-pressed="true">
+      <button type="button" data-category="loose" aria-controls="category-chart detail-loose" aria-pressed="true">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18"/><path d="M5 19a7 7 0 0 1 14 0"/><path d="M12 12V9"/><circle cx="12" cy="7.5" r="1.3"/></svg></span>
         <span class="num">02</span><strong>Loose — you serve it</strong>
         <span>You pour, slice, scoop, or hand out samples — hot, cold, or room temperature.</span>
         <em>$60 permit</em>
       </button>
-      <button type="button" data-category="selfserve" aria-controls="category-answer detail-selfserve" aria-pressed="false">
+      <button type="button" data-category="selfserve" aria-controls="category-chart detail-selfserve" aria-pressed="false">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16l-1.8 8H5.8L4 11Z"/><path d="M7 11c0-2.8 2.2-4.5 5-4.5S17 8.2 17 11"/><path d="M9.5 15.5h.01M12 15.5h.01M14.5 15.5h.01"/></svg></span>
         <span class="num">03</span><strong>Self-serve</strong>
         <span>Visitors help themselves from a tray, bowl, or dispenser.</span>
         <em>$60 permit + change how you serve</em>
       </button>
-      <button type="button" data-category="frozen" aria-controls="category-answer detail-frozen" aria-pressed="false">
+      <button type="button" data-category="frozen" aria-controls="category-chart detail-frozen" aria-pressed="false">
         <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10h10l-5 10-5-10Z"/><path d="M7.5 10a4.5 4.5 0 1 1 9 0"/><path d="M9.2 13.5l2.8 2.8M14.8 13.5 12 16.3"/></svg></span>
         <span class="num">04</span><strong>Frozen</strong>
         <span>Ice cream or frozen dessert — scooped, soft-serve, or sealed cups.</span>
@@ -307,27 +298,18 @@ footer a{display:inline-block;padding:3px 0}
       </button>
     </div>
 
-    <div class="answer" id="category-answer" aria-live="polite">
-      <div class="answer-top"><span class="badge" id="answer-badge">Loose — you serve it</span><h3 id="answer-title">$60 county permit needed</h3></div>
-      <p id="answer-text">Anything opened, poured, mixed, sliced, scooped, or handed out loose needs the Rockland County Temporary Food Service Permit. Please send us a copy before the show so we can check it is properly approved.</p>
-      <div class="facts">
-        <div class="fact"><b>Cost</b><span id="answer-cost">$60 per exhibitor</span></div>
-        <div class="fact"><b>Deadline</b><span id="answer-deadline">At least 5 days before; apply 3–4 weeks ahead</span></div>
-        <div class="fact"><b>Send to Skver Expo</b><span id="answer-send">Copy of your approved permit</span></div>
-      </div>
-    </div>
-
-    <div class="category-grid" style="margin-top:18px">
+    <div class="category-grid" id="category-chart" aria-live="polite">
       <article class="cat" id="detail-sealed" data-category-panel="sealed" hidden>
-        <div class="cat-head"><h3>01 · Sealed &amp; unopened</h3><div class="price">$0<small>usually</small></div></div>
+        <div class="cat-head"><h3>01 · Sealed &amp; unopened</h3><div class="price">No permit<small>usually</small></div></div>
         <div class="cat-body">
-          <p><b>No county food permit</b> when cans, bottles, and packages stay sealed and are handed out unopened — including cookies or cake sealed by a licensed bakery.</p>
-          <ul class="tight">
-            <li>The maker must still be licensed. Please send Skver Expo the maker's licence or proof of source before the show, and keep a copy and receipts at your booth.</li>
-            <li><b>Opening a package for samples moves you to “Loose — you serve it”</b> and requires the $60 permit.</li>
-            <li><b>Home-baked:</b> only from a registered New York Home Processor, sealed and labelled from home. Registration is free but can take up to 16 weeks; only simple items such as cookies and plain cake.</li>
-            <li>If you make or package the product yourself, the maker needs a New York <b>Article 20-C licence</b>: $175 for 10 workers or fewer, or $400. Allow about 60 days.</li>
-          </ul>
+          <p>Visitors receive a closed can, bottle, or package and you never open it — including cookies or cake sealed by a licensed bakery.</p>
+          <dl class="chart">
+            <div class="chart-row"><dt>Permit needed?</dt><dd><b>No</b> — no county food permit, as long as everything stays sealed and unopened.</dd></div>
+            <div class="chart-row"><dt>Send to Skver Expo</dt><dd>The maker's licence or proof of source, before the show. Keep a copy and your receipts at your booth.</dd></div>
+            <div class="chart-row"><dt>Maker must be licensed</dt><dd>If you make or package the product yourself, the maker needs a New York <b>Article 20-C licence</b>: $175 for 10 workers or fewer, or $400. Allow about 60 days.</dd></div>
+            <div class="chart-row"><dt>Home-baked</dt><dd>Only from a registered New York Home Processor, sealed and labelled from home. Registration is free but can take up to 16 weeks; only simple items such as cookies and plain cake.</dd></div>
+            <div class="chart-row"><dt>Watch out</dt><dd>Opening a package to give samples moves you to category 02, Loose — that category does need a permit.</dd></div>
+          </dl>
           <div class="btnrow">
             <a class="btn outline" href="https://agriculture.ny.gov/food-safety/application-food-processing-establishment-license-article-20-c" target="_blank" rel="noopener">20-C maker licence ↗</a>
             <a class="btn outline" href="https://agriculture.ny.gov/node/4011" target="_blank" rel="noopener">Home Processor registration ↗</a>
@@ -336,47 +318,54 @@ footer a{display:inline-block;padding:3px 0}
       </article>
 
       <article class="cat" id="detail-loose" data-category-panel="loose">
-        <div class="cat-head"><h3>02 · Loose — you serve it</h3><div class="price">$60<small>county permit</small></div></div>
+        <div class="cat-head"><h3>02 · Loose — you serve it</h3><div class="price">Permit needed<small>county permit</small></div></div>
         <div class="cat-body">
-          <p><b>Permit needed</b> whenever you open, pour, mix, slice, or hand out food or drink loose — samples, poured drinks, salad, sliced cake, and hot or cold food.</p>
-          <ul class="tight">
-            <li>One permit per exhibitor. Another booth's permit does not cover you.</li>
-            <li>Add the <b>Food Preparation Review form</b> for meat, dairy, eggs, salad, cut fruit or greens, cooked food, and cream-filled items.</li>
-            <li><b>Hot food:</b> keep at 140°F or above. <b>Cold food</b> (including cream or custard cake): keep at 45°F or below.</li>
-            <li>Loose or unregistered home-baked food is not allowed.</li>
-            <li>501(c)(3) nonprofits may pay $0 with an IRS determination letter from the past 5 years.</li>
-          </ul>
+          <p>You open, pour, mix, slice, scoop, or hand out food or drink loose — samples, poured drinks, salad, sliced cake, and hot or cold food.</p>
+          <dl class="chart">
+            <div class="chart-row"><dt>Permit</dt><dd>Rockland County Temporary Food Service Permit — one per exhibitor; another booth's permit does not cover you.</dd></div>
+            <div class="chart-row"><dt>Cost</dt><dd><b>$60 per exhibitor.</b> 501(c)(3) nonprofits may pay $0 with an IRS determination letter from the past 5 years.</dd></div>
+            <div class="chart-row"><dt>Deadline</dt><dd>Apply at least 5 days before the show; 3–4 weeks ahead is safer.</dd></div>
+            <div class="chart-row"><dt>Send to Skver Expo</dt><dd>A copy of your approved permit, before the show, so we can check it is properly approved.</dd></div>
+            <div class="chart-row"><dt>Extra form</dt><dd>Add the <b>Food Preparation Review form</b> for meat, dairy, eggs, salad, cut fruit or greens, cooked food, and cream-filled items.</dd></div>
+            <div class="chart-row"><dt>At your booth</dt><dd>Hot food at 140°F or above; cold food (including cream or custard cake) at 45°F or below. Loose or unregistered home-baked food is not allowed.</dd></div>
+          </dl>
         </div>
       </article>
 
       <article class="cat" id="detail-selfserve" data-category-panel="selfserve" hidden>
-        <div class="cat-head"><h3>03 · Self-serve</h3><div class="price">$60<small>county permit</small></div></div>
+        <div class="cat-head"><h3>03 · Self-serve</h3><div class="price">Permit needed<small>county permit</small></div></div>
         <div class="cat-body">
-          <p><b>Permit needed — and visitors may not help themselves</b> to open food. A tray, bowl, or dispenser visitors reach into must be changed before the show.</p>
-          <ul class="tight">
-            <li>Keep the food covered and protected at your booth.</li>
-            <li><b>You hand each sample to the visitor</b> — with gloves or utensils, never bare hands. Visitors do not grab from a display.</li>
-            <li>The same temperature rules apply: hot food 140°F or above, cold food 45°F or below.</li>
-            <li>Sealed items visitors pick up unopened belong in category 01 instead.</li>
-          </ul>
+          <p>Visitors would help themselves from a tray, bowl, or dispenser. That setup must be changed before the show — visitors may not help themselves to open food.</p>
+          <dl class="chart">
+            <div class="chart-row"><dt>Permit</dt><dd>Rockland County Temporary Food Service Permit.</dd></div>
+            <div class="chart-row"><dt>Cost</dt><dd><b>$60 per exhibitor.</b></dd></div>
+            <div class="chart-row"><dt>Deadline</dt><dd>Apply at least 5 days before the show; 3–4 weeks ahead is safer.</dd></div>
+            <div class="chart-row"><dt>Send to Skver Expo</dt><dd>A copy of your approved permit, before the show, so we can check it is properly approved.</dd></div>
+            <div class="chart-row"><dt>How to serve instead</dt><dd>Keep the food covered and protected, and <b>you hand each sample to the visitor</b> — with gloves or utensils, never bare hands. Visitors do not grab from a display.</dd></div>
+            <div class="chart-row"><dt>Temperatures</dt><dd>Hot food at 140°F or above; cold food at 45°F or below.</dd></div>
+            <div class="chart-row"><dt>Note</dt><dd>Sealed items visitors pick up unopened belong in category 01 instead.</dd></div>
+          </dl>
         </div>
       </article>
 
       <article class="cat" id="detail-frozen" data-category-panel="frozen" hidden>
-        <div class="cat-head"><h3>04 · Frozen</h3><div class="price">$60 + $25*<small>scooped / soft-serve</small></div></div>
+        <div class="cat-head"><h3>04 · Frozen</h3><div class="price">Permit needed<small>scooped / soft-serve</small></div></div>
         <div class="cat-body">
-          <ul class="tight">
-            <li><b>Scooped ice cream or soft-serve:</b> $60 county permit. State rules add a <b>$25 frozen-dessert fee</b> — confirm the total when you apply.*</li>
-            <li>Keep frozen products in a freezer at the booth until served. Keep supplier labels and receipts as proof of source.</li>
-            <li><b>Sealed ice cream cups:</b> not clearly exempt because they must stay frozen. Keep them sealed in a freezer and call Rockland County Health at <a href="tel:+18453642603">845-364-2603</a> before ordering stock.</li>
-          </ul>
-          <p>*The $25 fee is in state rules; the county packet does not itemise it.</p>
+          <p>Ice cream or frozen dessert at your booth — scooped, soft-serve, or sealed cups.</p>
+          <dl class="chart">
+            <div class="chart-row"><dt>Permit</dt><dd><b>Scooped ice cream or soft-serve:</b> county permit needed. <b>Sealed ice cream cups</b> are not clearly exempt because they must stay frozen — keep them sealed in a freezer and call Rockland County Health at <a href="tel:+18453642603">845-364-2603</a> before ordering stock.</dd></div>
+            <div class="chart-row"><dt>Cost</dt><dd><b>$60</b>, plus a possible <b>$25 frozen-dessert fee</b> in state rules — confirm the total when you apply.*</dd></div>
+            <div class="chart-row"><dt>Deadline</dt><dd>Apply at least 5 days before the show; 3–4 weeks ahead is safer.</dd></div>
+            <div class="chart-row"><dt>Send to Skver Expo</dt><dd>A copy of your approved permit, before the show, so we can check it is properly approved.</dd></div>
+            <div class="chart-row"><dt>At your booth</dt><dd>Keep frozen products in a freezer until served. Keep supplier labels and receipts as proof of source.</dd></div>
+          </dl>
+          <p style="margin-top:12px">*The $25 fee is in state rules; the county packet does not itemise it.</p>
         </div>
       </article>
     </div>
   </section>
 
-  <section id="apply">
+  <section id="apply" data-permit-only>
     <div class="sec-head">
       <h2>Apply for the $60 permit</h2>
       <p>Apply at least 5 days before the show. Three to four weeks is safer. Nothing is accepted after 12 noon the business day before.</p>
@@ -442,28 +431,12 @@ footer a{display:inline-block;padding:3px 0}
     <div class="timeline">
       <div class="tl"><span class="when">Up to 16 weeks before</span><p><b>Home Processor registration</b> for sealed, labelled home-baked goods. <a href="https://agriculture.ny.gov/node/4011" target="_blank" rel="noopener">Apply ↗</a></p></div>
       <div class="tl"><span class="when">About 60 days before</span><p><b>20-C maker licence</b> if you make or package the product yourself. <a href="https://agriculture.ny.gov/food-safety/application-food-processing-establishment-license-article-20-c" target="_blank" rel="noopener">Apply ↗</a></p></div>
-      <div class="tl"><span class="when">3–4 weeks before</span><p><b>$60 county food permit</b> recommended window. Five days is the minimum; the hard cutoff is 12 noon the business day before. <a href="https://uk.rocklandcountyny.gov/home/showpublisheddocument/772/638290906041330000" target="_blank" rel="noopener">County packet ↗</a></p></div>
+      <div class="tl" data-permit-only><span class="when">3–4 weeks before</span><p><b>$60 county food permit</b> recommended window. Five days is the minimum; the hard cutoff is 12 noon the business day before. <a href="https://uk.rocklandcountyny.gov/home/showpublisheddocument/772/638290906041330000" target="_blank" rel="noopener">County packet ↗</a></p></div>
       <div class="tl"><span class="when">Before show day</span><p><b>Send your permit or sealed-food proof to Skver Expo</b> so we can check everything is properly approved — please don't leave it to show day.</p></div>
       <div class="tl"><span class="when">Show day</span><p>Bring the permit, receipts, maker proof, handwashing station, gloves, thermometer, covers, and freezer, cooler, or hot-holding equipment.</p></div>
     </div>
   </section>
 
-  <section id="checklist">
-    <div class="sec-head">
-      <h2>Vendor checklist</h2>
-      <p>Do not leave these until the last minute.</p>
-    </div>
-    <ul class="checklist">
-      <li><b>I found my category:</b> Sealed &amp; unopened, Loose — I serve it, Self-serve, or Frozen.</li>
-      <li><b>Permit applied for</b> if anything is open, poured, sliced, scooped, or loose.</li>
-      <li><b>Insurance papers included</b> — workers' comp proof or CE-200.</li>
-      <li><b>Food Preparation Review form included</b> if my food is potentially hazardous.</li>
-      <li><b>Permit sent to Skver Expo in advance</b> so it can be checked, or sealed-food proof sent instead.</li>
-      <li><b>Maker proof ready:</b> licence copy, bakery proof, labels, and receipts.</li>
-      <li><b>Booth kit ready:</b> handwashing, gloves, thermometer, covers, and temperature equipment.</li>
-      <li><b>Questions answered:</b> Rockland County Health, <a href="tel:+18453642603">845-364-2603</a>.</li>
-    </ul>
-  </section>
 
   <div class="wine-gate">
     <div class="wine-gate-row">
@@ -532,64 +505,25 @@ footer a{display:inline-block;padding:3px 0}
 </main>
 
 <script>
-var CATEGORIES = {
-  sealed: {
-    badge: "01 · Sealed & unopened",
-    title: "Usually no county permit",
-    text: "Cans, bottles, and packages handed out unopened usually need no county food permit. The maker must be licensed — please send us the maker's licence or proof of source before the show so we can check it. Opening packages for samples moves you to category 02.",
-    cost: "$0 county permit",
-    deadline: "Send proof before the show",
-    send: "Maker's licence or proof of source"
-  },
-  loose: {
-    badge: "02 · Loose — you serve it",
-    title: "$60 county permit needed",
-    text: "Anything opened, poured, mixed, sliced, scooped, or handed out loose needs the Rockland County Temporary Food Service Permit. Please send us a copy before the show so we can check it is properly approved.",
-    cost: "$60 per exhibitor",
-    deadline: "At least 5 days before; apply 3–4 weeks ahead",
-    send: "Copy of your approved permit"
-  },
-  selfserve: {
-    badge: "03 · Self-serve",
-    title: "$60 permit — and you must hand it out",
-    text: "Open food needs the $60 county permit, and visitors may not help themselves from a tray or bowl. Keep the food covered and hand each sample to the visitor yourself. Please send us a copy of your permit before the show.",
-    cost: "$60 per exhibitor",
-    deadline: "At least 5 days before; apply 3–4 weeks ahead",
-    send: "Copy of your approved permit"
-  },
-  frozen: {
-    badge: "04 · Frozen",
-    title: "Permit for scooped or soft-serve",
-    text: "Scooped ice cream and soft-serve need the $60 county permit, with a possible $25 frozen-dessert fee. Sealed cups must stay frozen; confirm the requirement with the county before ordering.",
-    cost: "$60 + possible $25 fee",
-    deadline: "At least 5 days before; apply 3–4 weeks ahead",
-    send: "Copy of your approved permit"
-  }
-};
-
 var categoryButtons = document.querySelectorAll("[data-category]");
 var categoryPanels = document.querySelectorAll("[data-category-panel]");
-function selectCategory(name, scrollToAnswer) {
-  var item = CATEGORIES[name];
-  if (!item) return;
+var permitOnly = document.querySelectorAll("[data-permit-only]");
+function selectCategory(name, scrollToChart) {
   categoryButtons.forEach(function(button) {
     button.setAttribute("aria-pressed", button.dataset.category === name ? "true" : "false");
   });
   categoryPanels.forEach(function(panel) {
     panel.hidden = panel.dataset.categoryPanel !== name;
   });
-  document.getElementById("answer-badge").textContent = item.badge;
-  document.getElementById("answer-title").textContent = item.title;
-  document.getElementById("answer-text").textContent = item.text;
-  document.getElementById("answer-cost").textContent = item.cost;
-  document.getElementById("answer-deadline").textContent = item.deadline;
-  document.getElementById("answer-send").textContent = item.send;
-  if (scrollToAnswer) {
-    var answer = document.getElementById("category-answer");
-    var rect = answer.getBoundingClientRect();
+  // Sealed & unopened needs no county permit, so the $60 permit
+  // application and deadline do not appear for it.
+  permitOnly.forEach(function(el) { el.hidden = name === "sealed"; });
+  if (scrollToChart) {
+    var chart = document.getElementById("category-chart");
+    var rect = chart.getBoundingClientRect();
     if (rect.top > window.innerHeight - 140 || rect.top < 84) {
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      answer.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      chart.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
   }
 }
